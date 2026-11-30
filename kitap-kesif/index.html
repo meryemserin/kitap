@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Open Library API ile kitapları keşfet, ara ve favorilerine ekle.">
+  <title>Kitap Keşif | Kitaplarını Bul</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Kitap Keşif ana sayfa">
+      <span class="brand-mark">K</span><span>kitap<span class="brand-accent">keşif</span></span>
+    </a>
+    <nav><a href="#kesfet">Keşfet</a><a href="#hakkinda">Proje hakkında</a></nav>
+    <button class="favorite-nav" id="favoritesNav" type="button">♡ <span>Favorilerim</span> <b id="favoriteCount">0</b></button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="live-dot"></span> OKUMAK İÇİN YENİ BİR ŞEYLER KEŞFET</span>
+        <h1>Bir sonraki<br><em>hikâyen</em> burada.</h1>
+        <p>Binlerce kitap arasından sana uygun olanı bul. Ara, keşfet ve okumak istediklerini favorilerine ekle.</p>
+        <a class="hero-link" href="#kesfet">Kitapları keşfet <span>↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="sun"></div><div class="book book-back"></div><div class="book book-mid"></div>
+        <div class="book book-front"><span>YENİ<br>BAŞLANGIÇLAR</span><small>HER SAYFADA<br>YENİ BİR DÜNYA</small></div>
+        <div class="sparkle sparkle-one">✳</div><div class="sparkle sparkle-two">✦</div>
+      </div>
+      <div class="hero-bottom"><span>01 — KİTAP ARAMA PLATFORMU</span><span>OPEN LIBRARY API İLE DESTEKLENİR</span></div>
+    </section>
+
+    <section class="discover section-wrap" id="kesfet">
+      <div class="section-heading">
+        <div><span class="eyebrow">KÜTÜPHANENİ OLUŞTUR</span><h2>Ne okumak istersin?</h2></div>
+        <p>Kitap adı veya yazar adıyla arama yapabilirsin.</p>
+      </div>
+      <form class="search-panel" id="searchForm">
+        <span class="search-icon">⌕</span>
+        <input id="searchInput" type="search" placeholder="Kitap, yazar veya konu ara..." autocomplete="off" aria-label="Kitap veya yazar ara">
+        <button type="submit">Kitap ara <span>→</span></button>
+      </form>
+      <div class="quick-search">
+        <span>Popüler aramalar:</span>
+        <button type="button" data-query="Dostoyevski">Dostoyevski</button>
+        <button type="button" data-query="fantasy">Fantastik</button>
+        <button type="button" data-query="Jane Austen">Jane Austen</button>
+        <button type="button" data-query="science fiction">Bilim kurgu</button>
+      </div>
+      <div class="results-top">
+        <div><span class="eyebrow" id="resultEyebrow">SENİN İÇİN SEÇTİKLERİMİZ</span><h3 id="resultsTitle">Keşfedilecek kitaplar</h3></div>
+        <span class="result-count" id="resultCount"></span>
+      </div>
+      <div id="status" class="status" role="status">Kitaplar yükleniyor...</div>
+      <div class="book-grid" id="bookGrid"></div>
+      <div class="load-more-wrap"><button id="loadMore" class="load-more" type="button" hidden>Daha fazla kitap göster <span>＋</span></button></div>
+    </section>
+
+    <section class="about section-wrap" id="hakkinda">
+      <div class="about-icon">✳</div><div><span class="eyebrow">BU PROJE HAKKINDA</span><h2>Kitaplara açılan<br>küçük bir pencere.</h2></div>
+      <p>Kitap Keşif, Open Library'nin ücretsiz ve herkese açık API hizmetini kullanarak kitap bilgilerini listeler. Aradığın kitapları bulabilir, kapaklarını inceleyebilir ve favorilerine ekleyebilirsin.</p>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">K</span><span>kitap<span class="brand-accent">keşif</span></span></a><span>Kitapların dünyasına açılan kapı.</span><span>Veri kaynağı: Open Library</span></footer>
+
+  <div class="modal-backdrop" id="modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Pencereyi kapat">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
